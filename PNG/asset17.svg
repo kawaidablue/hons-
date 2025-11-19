@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82.62 69.94">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #007cb2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 3px;
+      }
+
+      .cls-2 {
+        font-family: KozGoPr6N-Heavy-83pv-RKSJ-H, 'Kozuka Gothic Pr6N';
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .cls-2, .cls-3 {
+        fill: #007cb2;
+      }
+
+      .cls-4 {
+        fill: #fff;
+        opacity: .5;
+      }
+
+      .cls-3 {
+        font-family: KozGoPr6N-Bold-83pv-RKSJ-H, 'Kozuka Gothic Pr6N';
+        font-size: 35px;
+        font-weight: 700;
+      }
+
+      .cls-5 {
+        letter-spacing: -.1em;
+      }
+    </style>
+  </defs>
+  <g id="_レイヤー_1-2" data-name="レイヤー 1">
+    <path class="cls-4" d="M1.5,27.52v37.8s30.58-16.4,39.81,3.12c9.23-19.52,39.81-3.12,39.81-3.12V27.52"/>
+    <text class="cls-3" transform="translate(14.19 49.32)"><tspan class="cls-5" x="0" y="0">０</tspan><tspan x="31.5" y="0">2</tspan></text>
+    <path class="cls-1" d="M1.5,27.52v37.8s30.58-16.4,39.81,3.12c9.23-19.52,39.81-3.12,39.81-3.12V27.52"/>
+    <text class="cls-2" transform="translate(10.38 20.74) rotate(-38.22)"><tspan x="0" y="0">R</tspan></text>
+    <text class="cls-2" transform="translate(15.99 16.41) rotate(-30.37)"><tspan x="0" y="0">E</tspan></text>
+    <text class="cls-2" transform="translate(21.4 13.29) rotate(-22.45)"><tspan x="0" y="0">C</tspan></text>
+    <text class="cls-2" transform="translate(27.52 10.76) rotate(-13.17)"><tspan x="0" y="0">O</tspan></text>
+    <text class="cls-2" transform="translate(35.11 8.98) rotate(-1.96)"><tspan x="0" y="0">M</tspan></text>
+    <text class="cls-2" transform="translate(44.47 8.72) rotate(10.2)"><tspan x="0" y="0">M</tspan></text>
+    <text class="cls-2" transform="translate(53.72 10.59) rotate(20.32)"><tspan x="0" y="0">E</tspan></text>
+    <text class="cls-2" transform="translate(59.56 12.76) rotate(29.08)"><tspan x="0" y="0">N</tspan></text>
+    <text class="cls-2" transform="translate(66.41 16.64) rotate(38.29)"><tspan x="0" y="0">D</tspan></text>
+  </g>
+</svg>

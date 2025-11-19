@@ -1,0 +1,366 @@
+@charset "UTF-8";
+/* --- Kozuka を使うが、未読込時は今まで通りに見せる --- */
+:root {
+  /* 小塚が来たら置き換える用（最後に既存のフォールバックも残す） */
+  --ff-jp-sans: "kozuka-gothic-pr6n", "Noto Sans JP",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Yu Gothic", Meiryo,
+    sans-serif;
+}
+
+/* 既存の見た目維持：読み込み前/失敗時は Noto のまま */
+html,
+html.wf-loading,
+html.wf-inactive {
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium",
+    "Yu Gothic", Meiryo, sans-serif;
+}
+
+/* 読み込み成功時だけ小塚に切り替え（レイアウト差を最小化） */
+html.wf-active {
+  font-family: var(--ff-jp-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* FOIT対策：読み込み中に文字が消えないようにする（必要なら） */
+.wf-loading body {
+  visibility: visible;
+}
+.header-wrap {
+  width: 100%;
+  position: relative;
+  margin: 0 auto;
+}
+.header-wrap__title {
+  width: 80%;
+  margin: 70px auto;
+  padding-bottom:30px;
+}
+.header-wrap__title__top {
+  width: 100%;
+  text-align: center;
+}
+.header-wrap__title__top img {
+  width: 70px;
+}
+.header-wrap__title__center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 30px auto 0 auto;
+}
+/* 1) inline-block + vertical-align 方式（手軽） */
+.site-ttl {
+  font-weight: 300; /* lighter より数値で安定 */
+  line-height: 1; /* 余計な上下の隙間を消す */
+  margin: 0;
+  text-align: center;
+}
+.site-ttl > span {
+  display: inline-block;
+  vertical-align: middle; /* ← ここで縦中央 */
+}
+/* サイズ（必要ならclampで可変） */
+.ttl-main {
+  font-size: clamp(56px, 8vw, 91px);
+}
+.ttl-sub {
+  font-size: clamp(64px, 9vw, 104px);
+}
+
+/* 文字間・間隔の微調整（お好み） */
+.site-ttl {
+  letter-spacing: 0.02em;
+}
+.site-ttl > span + span {
+  margin-left: 0.15em;
+}
+.header-wrap__title__under {
+  width: 100%;
+  text-align: center;
+  margin: 30px auto 50px auto;
+}
+.header-wrap__title__under h3 {
+  font-size: 30px;
+}
+.header-wrap__title__sarch {
+  text-align: center;
+}
+.searchbox {
+  --h: clamp(36px, 6vw, 44px); /* 全体の高さ */
+  --r: 8px; /* 角丸 */
+  --blue: #007cb2; /* 左の青 */
+  --bd: #007cb2; /* 枠線色 */
+  width: 330px;
+  position: relative;
+  margin: 0 auto;
+}
+
+/* 入力欄本体 */
+.searchbox input[type="search"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+       appearance: none;
+  width: 100%;
+  height: var(--h);
+  padding-left: calc(var(--h) + 12px); /* ← 左アイコンぶんの余白 */
+  padding-right: 12px;
+  border: 3px solid var(--bd);
+  border-radius: var(--r);
+  font-size: clamp(14px, 2.8vw, 16px);
+  line-height: 1;
+  outline: none;
+}
+
+/* 左の青い帯＋虫眼鏡アイコン（擬似要素で） */
+.searchbox::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--h); /* 正方形：高さに連動 */
+  background: var(--blue);
+  border-top-left-radius: var(--r);
+  border-bottom-left-radius: var(--r);
+}
+
+/* アイコン（SVGデータURI） */
+.searchbox::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--h) / 2 - 9px); /* 中央に配置 */
+  top: 50%;
+  width: 25px;
+  height: 30px;
+  transform: translateY(-50%);
+  background: no-repeat center / contain
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>");
+}
+
+/* プレースホルダーの薄いグレー */
+.searchbox input::-webkit-input-placeholder {
+  color: #bdbdbd;
+}
+.searchbox input::-moz-placeholder {
+  color: #bdbdbd;
+}
+.searchbox input:-ms-input-placeholder {
+  color: #bdbdbd;
+}
+.searchbox input::-ms-input-placeholder {
+  color: #bdbdbd;
+}
+.searchbox input::placeholder {
+  color: #bdbdbd;
+}
+
+/* フォーカス時の見やすい強調 */
+.searchbox input:focus {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--bd) 30%, white);
+  border-color: var(--blue);
+}
+/* 枠 */
+.hero {
+  position: relative; /* ← 絶対配置の“基準” */
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 120px) 16px 80px; /* 上左右下 */
+  text-align: center;
+  overflow: visible; /* はみ出しを見せたいので */
+}
+.header-wrap__hero .d img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.header-wrap__hero .d {
+  position: absolute; /* ← 各パーツを自由配置 */
+  z-index: -1; /* タイトル/検索の“後ろ”へ */
+  pointer-events: none; /* クリックを邪魔しない */
+}
+.header-wrap__hero {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: auto; /* 縦横比維持 */
+  display: block;
+  width: 100%;
+}
+.d--localbook-left {
+  max-width: 140px;
+  width: 10%;
+  left: 4%;
+  top: -12%;
+}
+.d--person-left {
+  max-width: 200px;
+  width: 14%;
+  left: 1%;
+  top: 25%;
+}
+.d--book-blueleft {
+  max-width: 140px;
+  width: 8%;
+  left: 15%;
+  top: 42%;
+}
+.d--bookandperson-blueleft {
+  max-width: 240px;
+  width: 16%;
+  left: 17%;
+  top: -10%;
+}
+.d--book-glayright {
+  max-width: 145px;
+  width: 10%;
+  right: 24%;
+  top: -8%;
+}
+.d--bookyellow-right {
+  max-width: 80px;
+  width: 8%;
+  right: 0;
+  top: 45%;
+}
+.d--localbook-right {
+  max-width: 160px;
+  width: 11%;
+  right: 15%;
+  top: 40%;
+}
+.d--bookandperson-right {
+  max-width: 277px;
+  width: 19%;
+  right: 2%;
+  top: 3%;
+}
+.d--book-blackright {
+  max-width: 80px;
+  width: 7%;
+  right: 0;
+  top: -14%;
+}
+.header-wrap__nav {
+  display:flex;
+  font-size:20px;
+  justify-content: space-evenly;
+}
+.header-wrap__nav__list {
+  width:85%;
+  display: flex;
+  justify-content:flex-start;
+  gap:30px;
+}
+.header-wrap__nav__list__item {
+    position: relative;
+}
+.header-wrap__nav__list__item:first-child::after {
+    display: none;
+  }
+.header-wrap__nav__list__item::after {
+    position: absolute;
+    content: "/";
+    right: -19px;
+    font-size: 20px;
+  }
+.header-wrap__nav__list__item a {
+    text-decoration: none;
+    color:#000;
+}
+.header-wrap__nav__list__top {
+    text-decoration: none;
+    position: relative;
+    width:10%;
+}
+.header-wrap__nav__list__top a {
+    text-decoration: none;
+    color:#000;
+}
+.header-wrap__nav__list__top img {
+    position: absolute;
+    top:-19px;
+    left:-22px;
+}
+.header-wrap__nav__list__kind  a{
+    background-color: #007cb2;
+    color:#fff;
+    text-decoration: none;
+    padding: 3px 18px;
+    border-radius: 6px;
+}
+.footer-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  border-top:#000 2px solid;
+}
+.footer-wrap__top {
+  max-width:1100px;
+  display:flex;
+  margin: 40px auto;
+  justify-content: space-between;
+}
+.footer-wrap__top__left__ttl {
+  font-size:32px;
+  margin-bottom:20px;
+}
+.footer-wrap__top__left__info {
+  font-size:17px;
+  line-height: 1.8;
+}
+.footer-wrap__top__left__img {
+  position:relative;
+  width:130px;
+}
+.footer-wrap__top__left__img img {
+  top:-280px;
+  position:absolute;
+  width:100%;
+}
+.footer-wrap__top__right {
+  display:flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap:25px;
+  font-size:17px;
+}
+.footer-wrap__top__right__nav {
+  display:flex;
+  gap:20px;
+}
+.footer-wrap__top__right__nav__item {
+  list-style: none;
+}
+.footer-wrap__top__right__policy {
+  margin-top:40px;
+}
+.footer-wrap__copy {
+  text-align: center;
+  padding:20px 0;
+  font-size:16px;
+  background-color: #a4cced;
+  color: #fff;
+}
+@media screen and (max-width:1180px) {
+  .header-wrap__title__under h3 {
+    font-size: 24px;
+}
+.header-wrap__title__under {
+  width: 100%;
+  text-align: center;
+  margin: 20px auto 40px auto;
+}
+.header-wrap__nav__list {
+  justify-content:space-between;
+}
+.header-wrap__nav {
+  display: flex;
+  font-size: 16px;
+  justify-content:space-between;
+
+}
+.header-wrap__nav__list__item::after {
+  position: absolute;
+  content: "/";
+  right: -20px;
+  font-size: 16px;
+}
+}
