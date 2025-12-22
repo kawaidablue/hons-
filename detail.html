@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <title>本棚NAVI</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" href="css/reset.css" />
+    <link rel="stylesheet" type="text/css" href="css/main.css" />
+    <link rel="stylesheet" type="text/css" href="css/detail.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Hina+Mincho&family=Noto+Sans+JP:wght@100..900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function (d) {
+        var config = {
+            kitId: "vnb4vvl", // ← あなたのキットID
+            scriptTimeout: 3000,
+            async: true,
+          },
+          h = d.documentElement,
+          t = setTimeout(function () {
+            h.className =
+              h.className.replace(/\bwf-loading\b/g, "") + " wf-inactive";
+          }, config.scriptTimeout),
+          tk = d.createElement("script"),
+          f = false,
+          s = d.getElementsByTagName("script")[0];
+
+        h.className += " wf-loading";
+        tk.src = "https://use.typekit.net/" + config.kitId + ".js";
+        tk.async = true;
+        tk.onload = tk.onreadystatechange = function () {
+          var rs = this.readyState;
+          if (f || (rs && rs !== "complete" && rs !== "loaded")) return;
+          f = true;
+          clearTimeout(t);
+          try {
+            Typekit.load(config);
+          } catch (e) {}
+        };
+        s.parentNode.insertBefore(tk, s);
+      })(document);
+    </script>
+  </head>
+  <body>
+    <main>
+      <header class="header" id="header">
+        <div class="header-wrap">
+          <div class="header-wrap__title">
+            <div class="header-wrap__title__top">
+              <img src="PNG/asset2.png" alt="top" />
+            </div>
+            <div class="header-wrap__title__center">
+              <span class="ttl-main">本棚</span>
+              <span class="ttl-sub">NAVI</span>
+            </div>
+            <div class="header-wrap__title__under">
+              <h3>本のプロが、本との出会いをナビゲート</h3>
+            </div>
+            <div class="header-wrap__title__sarch">
+              <form
+                class="searchbox"
+                action="https://www.google.co.jp/search"
+                method="get"
+                role="search"
+              >
+                <input
+                  type="search"
+                  name="q"
+                  placeholder="ジャンル / 作者 / 題名"
+                  enterkeyhint="search"
+                />
+              </form>
+            </div>
+          </div>
+          <ul class="header-wrap__hero" aria-hidden="true">
+            <li class="d d--localbook-left">
+              <img src="PNG/asset1.png" alt="" />
+            </li>
+            <li class="d d--person-left">
+              <img src="PNG/asset3.png" alt="" />
+            </li>
+            <li class="d d--book-blueleft">
+              <img src="PNG/asset4.png" alt="" />
+            </li>
+            <li class="d d--bookandperson-blueleft">
+              <img src="PNG/asset5.png" alt="" />
+            </li>
+            <li class="d d--book-glayright">
+              <img src="PNG/asset6.png" alt="" />
+            </li>
+            <li class="d d--localbook-right">
+              <img src="PNG/asset7.png" alt="" />
+            </li>
+            <li class="d d--bookyellow-right">
+              <img src="PNG/asset8.png" alt="" />
+            </li>
+            <li class="d d--bookandperson-right">
+              <img src="PNG/asset9.png" alt="" />
+            </li>
+            <li class="d d--book-blackright">
+              <img src="PNG/asset10.png" alt="" />
+            </li>
+          </ul>
+          <nav class="header-wrap__nav __inner">
+            <a href="index.html" class="header-wrap__nav__list__top">
+              <p>TOP</p>
+              <img src="PNG/asset11.png" alt="top" />
+            </a>
+            <ul class="header-wrap__nav__list">
+              <li class="header-wrap__nav__list__kind">
+                <a href="#">ジャンル別</a>
+              </li>
+              <li class="header-wrap__nav__list__item">
+                <a href="novel.html">小説</a>
+              </li>
+              <li class="header-wrap__nav__list__item">
+                <a href="#">ビジネス</a>
+              </li>
+              <li class="header-wrap__nav__list__item">
+                <a href="#">趣味</a>
+              </li>
+              <li class="header-wrap__nav__list__item">
+                <a href="#">教育</a>
+              </li>
+              <li class="header-wrap__nav__list__item">
+                <a href="#">歴史</a>
+              </li>
+              <li class="header-wrap__nav__list__item">
+                <a href="#">科学</a>
+              </li>
+              <li class="header-wrap__nav__list__item">
+                <a href="#">アート</a>
+              </li>
+              <li class="header-wrap__nav__list__item">
+                <a href="#">エッセイ</a>
+              </li>
+              <li class="header-wrap__nav__list__item">
+                <a href="#">その他</a>
+              </li>
+            </ul>
+          </nav>
+          <button
+            class="hamburger"
+            id="hamburger"
+            aria-controls="spMenu"
+            aria-expanded="false"
+            aria-label="メニューを開く"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <!-- SPメニュー（本棚の扉） -->
+          <nav class="spMenu" id="spMenu" aria-hidden="true">
+            <div class="spMenu__inner">
+              <div class="spMenu__section">
+                <ul class="spMenu__list">
+                  <li><a href="index.html">TOP</a></li>
+                  <li><a href="#">本棚NAVIとは</a></li>
+                  <li><a href="#">おしらせ一覧</a></li>
+                  <li><a href="#">プライバシーポリシー</a></li>
+                </ul>
+              </div>
+              <div class="spMenu__section">
+                <p class="spMenu__ttl">ジャンルから探す</p>
+                <ul class="spMenu__grid">
+                  <li><a href="novel.html">小説</a></li>
+                  <li><a href="#">ビジネス</a></li>
+                  <li><a href="#">趣味</a></li>
+                  <li><a href="#">教育</a></li>
+                  <li><a href="#">歴史</a></li>
+                  <li><a href="#">科学</a></li>
+                  <li><a href="#">アート</a></li>
+                  <li><a href="#">エッセイ</a></li>
+                  <li><a href="#">その他</a></li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </header>
+      <section class="mainvisual" id="mainvisual-wrap">
+        <div class="mainvisual-wrap __inner">
+          <div class="mainvisual-wrap__body">
+            <div class="mainvisual-wrap__body__flex">
+              <h3 class="mainvisual-wrap__head">本の詳細</h3>
+                <div class="mainvisual-wrap__topics">
+                <div class="mainvisual-wrap__topics__body">
+                  <div class="mainvisual-wrap__topics__body__left">
+                    <div class="mainvisual-wrap__topics__body__item__img">
+                      <img src="img/kafune.png" alt="topic1" />
+                    </div>
+                  </div>
+                  <div class="mainvisual-wrap__topics__body__right">
+                    <div class="mainvisual-wrap__topics__body__right__meta">
+                      <dl class="book-meta">
+                        <div class="book-meta__row">
+                          <dt>タイトル</dt>
+                          <dd>カフネ</dd>
+                        </div>
+                        <div class="book-meta__row">
+                          <dt>作者</dt>
+                          <dd>阿部 暁子</dd>
+                        </div>
+                        <div class="book-meta__row">
+                          <dt>出版社</dt>
+                          <dd>講談社</dd>
+                        </div>
+                        <div class="book-meta__row">
+                          <dt>発売日</dt>
+                          <dd>2025/00/00</dd>
+                        </div>
+                      </dl>
+                    </div>
+                    <div class="mainvisual-wrap__topics__body__right__buy">
+                        <p>本の購入はこちら</p>
+                        <div class="link-group">
+                            <a href="#" class="link-group__item link-group__item--amazon">
+                                <img src="img/honto.png" alt="amazon" />
+                            </a>
+                            <a href="#" class="link-group__item link-group__item--honto">
+                                <img src="img/honyaclub.png" alt="honto" />
+                            </a>   
+                            <a href="#" class="link-group__item link-group__item--rakuten">
+                                <img src="img/kinokuniya.png" alt="rakuten" />
+                            </a>
+                            <a href="#" class="link-group__item link-group__item--bookoff">
+                                <img src="img/amazon.png" alt="bookoff" />
+                            </a>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+                </div>
+                <div class="mainvisual-wrap__review">
+                    <div class="mainvisual-wrap__review__ttl">
+                        <p class="bluehead-small">NEWTOPIK</p>
+                        <h5 class="head">編集スタッフの総評</h5>
+                    </div>
+                    <div class="mainvisual-wrap__review__body">
+                        <p class="mainvisual-wrap__review__body__text">
+                            編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。
+                        </p>
+                        <div class="mainvisual-wrap__review__body__author">
+                            <p class="mainvisual-wrap__review__body__author__day">2025/10/16</p>
+                            <p class="mainvisual-wrap__review__body__author__name">本棚NAVI 編集部</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mainvisual-wrap__review">
+                    <div class="mainvisual-wrap__review__ttl">
+                        <p class="bluehead-small">RELATED</p>
+                        <h5 class="head">関連図書</h5>
+                    </div>
+                    <div class="mainvisual-wrap__review__body">
+                            <div class="mainvisual-wrap__body__main">
+                            <div class="mainvisual-wrap__body__item">
+                              <div class="mainvisual-wrap__body__item__img">
+                                <img src="img/coffee.png" alt="img/keiei.png" />
+                              </div>
+                              <h5 class="mainvisual-wrap__body__item__ttl">コーヒーが冷めないうちに</h5>
+                              <p class="mainvisual-wrap__body__item__text">
+                                編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。
+                              </p>
+                            </div>
+                            <div class="mainvisual-wrap__body__item">
+                              <div class="mainvisual-wrap__body__item__img">
+                                <img src="img/昨夜のカレー明日のパン.png" alt="" />
+                              </div>
+                              <h5 class="mainvisual-wrap__body__item__ttl">昨夜のカレー、明日のパン</h5>
+                              <p class="mainvisual-wrap__body__item__text">
+                                編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。
+                              </p>
+                            </div>
+                            <div class="mainvisual-wrap__body__item">
+                              <div class="mainvisual-wrap__body__item__img">
+                                <img src="img/蜂蜜.png" alt="img/keiei.png" />
+                              </div>
+                              <h5 class="mainvisual-wrap__body__item__ttl">蜂蜜と遠雷</h5>
+                              <p class="mainvisual-wrap__body__item__text">
+                                編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。
+                              </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside class="mainvisual-wrap__right">
+              <!-- サイド：お知らせ -->
+              <section class="side-box side-box--news">
+                <h4 class="side-box__ttl">お知らせ</h4>
+                <div class="side-box__photo">
+                  <img src="img/kanegi.png" alt="news" />
+                </div>
+                <p class="side-box__head">書店員コラム本の世界をもっと身近に</p>
+                <p class="side-box__date">2025/09/16</p>
+                <p class="side-box__txt">
+                  編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。編集スタッフのコメントが入ります。
+                </p>
+                <a href="#" class="btn-outline side-box__btn">
+                  おしらせ一覧
+                  <span class="btn-outline__icon">＞</span>
+                </a>
+              </section>
+              <!-- サイド：今月のおすすめ書籍 -->
+              <section class="side-box side-box--pickup">
+                <div class="side-box__ttl2">今月のおすすめ書籍</div>
+                <div class="side-box--pickup__card">
+                  <div class="side-box--pickup__num">
+                    <img src="png/asset16.svg" alt="num" />
+                  </div>
+                  <div class="side-box--pickup__img">
+                    <img src="img/minato.png" alt="三女日記庫" />
+                  </div>
+                  <a class="side__link">＞</a>
+                </div>
+                <div class="side-box--pickup__card">
+                  <div class="side-box--pickup__num">
+                    <img src="png/asset17.svg" alt="num" />
+                  </div>
+                  <div class="side-box--pickup__img">
+                    <img src="img/coffee.png" alt="三女日記庫" />
+                  </div>
+                  <a href="#" class="side__link">＞</a>
+                </div>
+                <div class="side-box--pickup__card">
+                  <div class="side-box--pickup__num">
+                    <img src="png/asset18.svg" alt="num" />
+                  </div>
+                  <div class="side-box--pickup__img">
+                    <img src="img/maha.png" alt="三女日記庫" />
+                  </div>
+                  <a href="#" class="side__link">＞</a>
+                </div>    
+              </section>
+            </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="footer" class="footer">
+      <div class="footer-wrap">
+        <div class="footer-wrap__top">
+          <div class="footer-wrap__top__left">
+            <div class="footer-wrap__top__left__ttl">
+              <h5>本棚NAVI</h5>
+            </div>
+            <div class="footer-wrap__top__left__info">
+              <p class="company">株式会社本屋NAVI</p>
+              <p class="address">
+                〒000-0000<br />
+                東京都千代田区丸の内0-0-0
+              </p>
+            </div>
+            <div class="footer-wrap__top__left__img">
+              <img src="PNG/asset12.png" alt="footer" />
+            </div>
+          </div>
+          <div class="footer-wrap__top__right">
+            <ul class="footer-wrap__top__right__nav">
+              <li class="footer-wrap__copyright__nav__ttl">
+                <h5>ジャンル別</h5>
+              </li>
+              <li class="footer-wrap__top__right__nav__item">
+                <a href="#">小説</a>
+              </li>
+              <li class="footer-wrap__top__right__nav__item">
+                <a href="#">ビジネス</a>
+              </li>
+              <li class="footer-wrap__top__right__nav__item">
+                <a href="#">趣味</a>
+              </li>
+              <li class="footer-wrap__top__right__nav__item">
+                <a href="#">教育</a>
+              </li>
+              <li class="footer-wrap__top__right__nav__item">
+                <a href="#">歴史</a>
+              </li>
+              <li class="footer-wrap__top__right__nav__item">
+                <a href="#">アート</a>
+              </li>
+              <li class="footer-wrap__top__right__nav__item">
+                <a href="#">科学</a>
+              </li>
+              <li class="footer-wrap__top__right__nav__item">
+                <a href="#">エッセイ</a>
+              </li>
+              <li class="footer-wrap__top__right__nav__item">
+                <a href="#">その他</a>
+              </li>
+            </ul>
+            <div class="footer-wrap__top__right__about">
+              <a href="#"> 本棚NAVIとは </a>
+            </div>
+            <div class="footer-wrap__top__right__news">
+              <a href="#"> おしらせ一覧 </a>
+            </div>
+            <div class="footer-wrap__top__right__policy">
+              <a href="#"> プライバシーポリシー </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-wrap__copy">
+        <p>© HONDANA NAVI. All Rights Reserved.</p>
+      </div>
+    </footer>
+    <script src="js/pager.js"></script>
+    <script src="js/header.js"></script>
+  </body>
+</html>

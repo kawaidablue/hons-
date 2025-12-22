@@ -1,0 +1,186 @@
+@charset "UTF-8";
+.__inner{
+    max-width: 1100px;
+    margin:0 auto;
+}
+.mainvisual-wrap {
+    display: flex;
+    margin-top:60px;
+}
+.mainvisual-wrap__head {
+    font-size:25px;
+    margin-bottom:20px;
+    background-color: #a4cced;
+    padding:13px 15px;
+    color: #fff;
+}
+.mainvisual-wrap__body {
+    display: flex;
+    justify-content: space-between;
+    width:100%;
+}
+.mainvisual-wrap__body__flex {
+    display: flex;
+    flex-direction: column;
+    gap:20px;
+    width:70%;
+}
+.mainvisual-wrap__topics__body__right__buy {
+    font-size:17px;
+}
+.mainvisual-wrap__topics{
+    position:relative;
+    padding-bottom:60px;
+  }
+  .mainvisual-wrap__topics__ttl h5 {
+    margin-top:5px;
+  }
+  .mainvisual-wrap__topics__ttl {
+    position:absolute;
+    text-align:center;
+    background-color: #ffffff;
+    top:-30px;
+    padding:10px 25px;
+  
+  }
+  .mainvisual-wrap__topics__body {
+    display:flex;
+    justify-content: space-between;
+  }
+  .mainvisual-wrap__topics__body__left {
+    width:25%;
+  }
+  .mainvisual-wrap__topics__body__item__img {
+    width:100%;
+  }
+  .mainvisual-wrap__topics__body__item__img img {
+    width:100%;
+    box-shadow: 5px 5px 5px rgb(220, 220, 220);
+  }
+  .mainvisual-wrap__topics__body__right {
+    display:flex;
+    width:70%;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mainvisual-wrap__topics__body__right__meta {
+    display: flex;
+    justify-content: space-between;
+  }
+  .mainvisual-wrap__topics__body__right__comment {
+    font-size:18px;
+  }
+  .book-meta__row {
+    display: flex;
+    gap:20px;
+  }
+  .latest {
+    padding: 80px 0;
+  }
+  /* カード本体 */
+  .latest-card {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .latest-card__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  
+  /* タイトル情報 */
+  .book-meta {
+    margin: 0;
+  }
+  .book-meta__row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    -moz-column-gap: 20px;
+    column-gap: 16px;
+    margin-bottom: 4px;
+  }
+  .book-meta dt {
+    width:80px;
+    background: #e5e5e5;
+    font-size: 16px;
+    text-align: center;
+    padding:6px 8px;
+    margin-bottom:5px;
+  }
+  .book-meta dd {
+    font-size: 16px;
+    padding:6px 8px;
+  }
+  .link-group {
+    display: flex;
+    gap:10px;
+    flex-wrap: wrap;
+    margin-top:5px;
+    margin-left:20px;
+    width:65%;
+  }
+  .link-group__item  {
+    width:45%;
+    display: block;
+    margin: 0 auto;
+    text-align: center;
+    padding:2px 5px;
+    background-color: #ffffff;
+    box-shadow: 3px 3px 3px rgb(229, 229, 229);
+  }
+.mainvisual-wrap__review {
+    border-top:2px solid #000;
+    position:relative;
+    display: flex;  /* 中央寄せ */
+    justify-content:left; 
+    margin-bottom:60px;
+}
+.mainvisual-wrap__review__body__text {
+    font-size:17px;
+    line-height: 1.8;
+    padding:40px 0;
+}
+.mainvisual-wrap__review__body__author {
+    font-size:17px;
+    padding-top:10px;
+    display: flex;
+    gap:20px;
+    justify-content: flex-end;
+}
+.mainvisual-wrap__body__item {
+    width:26%;
+    display: flex;
+    flex-direction: column;
+}
+.mainvisual-wrap__body__main {
+    display: flex;
+    justify-content: space-between;
+    gap:30px 0;
+    flex-wrap: wrap;
+    margin-top:60px;
+}
+.mainvisual-wrap__body__item__img {
+    width:100%;
+    overflow: hidden;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2); 
+    height:280px
+}
+.mainvisual-wrap__body__item__img img{
+    width:100%;
+    height:100%;
+    display:block;
+    box-shadow: 20px 10px 10px rgb(229, 229, 229);
+}
+.mainvisual-wrap__body__item__ttl {
+    font-size:17px;
+    padding:10px 0;
+    border-bottom:#c1c1c1 1px solid;
+    line-height: 1.6;
+}
+.mainvisual-wrap__body__item__text {
+    font-size:15px;
+    padding:10px 0;
+    line-height: 1.6;
+}

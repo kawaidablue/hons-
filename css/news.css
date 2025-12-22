@@ -1,0 +1,187 @@
+@charset "UTF-8";
+.__inner{
+    max-width: 1100px;
+    margin:0 auto;
+}
+.mainvisual-wrap {
+    display: flex;
+    margin-top:60px;
+}
+.mainvisual-wrap__head {
+    font-size:25px;
+    margin-bottom:20px;
+    background-color: #a4cced;
+    padding:13px 15px;
+    color: #fff;
+}
+.mainvisual-wrap__body {
+    display: flex;
+    justify-content: space-between;
+    width:100%;
+}
+.mainvisual-wrap__body__flex {
+    display: flex;
+    flex-direction: column;
+    gap:20px;
+    width:70%;
+}
+.mainvisual-wrap__body__item {
+    width:30%;
+    display: flex;
+    flex-direction: column;
+    color:#000000;
+    text-decoration: none;
+}
+.mainvisual-wrap__body__main {
+    display: flex;
+    justify-content: space-between;
+    gap:30px 0;
+    flex-wrap: wrap;
+}
+.mainvisual-wrap__body__item__img {
+    width:100%;
+    overflow: hidden;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2); 
+    height:auto;
+    aspect-ratio:3 / 2;
+}
+.mainvisual-wrap__body__item__img img{
+    width:100%;
+    height:100%;
+    display:block;
+    -o-object-fit: cover;
+       object-fit: cover;
+}
+.mainvisual-wrap__body__item__ttl {
+    font-size:17px;
+    display: flex;
+    flex-wrap: wrap;         /* <br>があっても崩れにくい */
+    align-items: flex-start;  
+    flex-direction: column;   /* 縦中央 */
+    line-height: 1.6;
+    padding:10px 0 5px 0;
+    border-bottom: #dcdcdc 1px solid;
+
+}
+.mainvisual-wrap__body__item__ttl .date{
+    display: inline-flex;
+    align-items: center;
+    gap: .35em;
+    font-size: 17px;
+  }
+.icon-refresh{
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    vertical-align: middle;  /* flexじゃない環境の保険 */
+    transform: translateY(-0.05em); /* 微調整（好みで0〜-0.1em） */
+  }
+.mainvisual-wrap__body__item__text {
+    font-size: 17px;
+    padding:10px 0;
+    line-height: 1.6;
+}
+/* heroのパーツを順番に出す */
+.header-wrap__hero .d{
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 700ms ease, transform 700ms ease;
+    will-change: opacity, transform;
+  }
+  
+  .header-wrap__hero .d.is-show{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* ユーザーが“動きを減らす”設定ならアニメーション無効 */
+  @media (prefers-reduced-motion: reduce){
+    .header-wrap__hero .d{
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+  .pager{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin-top: 60px;
+  }
+  
+  .pager__list{
+    display:flex;
+    gap:20px;
+    padding:0;
+    margin:0;
+    list-style:none;
+  }
+  
+  .pager__num,
+  .pager__arrow{
+    width:35px;
+    height:35px;
+    display:grid;
+    place-items:center;
+    border:none;
+    background:#dcdcdc;
+    color:#fff;
+    font-weight:500;
+    cursor:pointer;
+    -webkit-user-select:none;
+       -moz-user-select:none;
+        -ms-user-select:none;
+            user-select:none;
+            font-size: 20px;
+  }
+  
+  .pager__num.is-active{
+    background:#007cb2; /* 青 */
+  }
+  
+  .pager__arrow{
+    background:transparent;
+    color:#007cb2;
+    font-size:20px;
+    width:auto;
+    height:auto;
+    padding:6px 10px;
+  }
+  
+  .pager__arrow[disabled]{
+    opacity:.3;
+    cursor:not-allowed;
+  }
+.mainvisual-wrap__body__main{
+    opacity: 1;
+    transition: opacity 300ms ease;
+  }
+  
+  .mainvisual-wrap__body__main.is-fadeout{
+    opacity: 0;
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    padding:0 16px;
+    border: 2px solid #000000;
+    color: #000000;
+    text-decoration: none;
+    font-size: 16px;
+    height:35px;
+    margin-top:20px;
+  }
+  .btn-outline__icon {
+    margin-left: 8px;
+    font-size: 16px;
+  }
+  .icon-refresh{
+    width:18px;
+    height:18px;
+    display:inline-block;
+    background:#a4cced;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17.98 17.98'><path d='M5.81,7.63l1.96,1.51c.08.61.59,1.08,1.22,1.08.68,0,1.24-.55,1.24-1.24,0-.03,0-.05,0-.08l2.88-3.4c.2-.23.2-.55,0-.72-.2-.17-.52-.13-.72.09l-2.83,3.02c-.17-.09-.36-.15-.57-.15-.22,0-.43.06-.61.16l-1.85-1.29c-.24-.18-.6-.09-.8.18-.2.27-.17.64.07.82Z'/><path d='M8.99,0c-.39,0-.71.32-.71.71s.32.71.71.71c2.09,0,3.98.85,5.35,2.22,1.37,1.37,2.21,3.26,2.22,5.35,0,2.09-.85,3.98-2.22,5.35-1.37,1.37-3.26,2.21-5.35,2.22-2.09,0-3.98-.85-5.35-2.22-1.37-1.37-2.21-3.26-2.22-5.35,0-1.52.45-2.93,1.22-4.11l.66.49c.07.05.17.07.25.04.08-.03.15-.1.16-.19l.45-2.11c.08-.14.11-.29.09-.45l.2-.95c.02-.1-.02-.2-.1-.27-.08-.06-.19-.07-.28-.02L.93,3.13c-.08.04-.13.12-.14.21,0,.09.03.18.1.23l.6.45C.55,5.44,0,7.15,0,8.99c0,4.97,4.02,8.99,8.99,8.99,4.97,0,8.99-4.02,8.99-8.99C17.98,4.02,13.96,0,8.99,0Z'/></svg>") no-repeat center / contain;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17.98 17.98'><path d='M5.81,7.63l1.96,1.51c.08.61.59,1.08,1.22,1.08.68,0,1.24-.55,1.24-1.24,0-.03,0-.05,0-.08l2.88-3.4c.2-.23.2-.55,0-.72-.2-.17-.52-.13-.72.09l-2.83,3.02c-.17-.09-.36-.15-.57-.15-.22,0-.43.06-.61.16l-1.85-1.29c-.24-.18-.6-.09-.8.18-.2.27-.17.64.07.82Z'/><path d='M8.99,0c-.39,0-.71.32-.71.71s.32.71.71.71c2.09,0,3.98.85,5.35,2.22,1.37,1.37,2.21,3.26,2.22,5.35,0,2.09-.85,3.98-2.22,5.35-1.37,1.37-3.26,2.21-5.35,2.22-2.09,0-3.98-.85-5.35-2.22-1.37-1.37-2.21-3.26-2.22-5.35,0-1.52.45-2.93,1.22-4.11l.66.49c.07.05.17.07.25.04.08-.03.15-.1.16-.19l.45-2.11c.08-.14.11-.29.09-.45l.2-.95c.02-.1-.02-.2-.1-.27-.08-.06-.19-.07-.28-.02L.93,3.13c-.08.04-.13.12-.14.21,0,.09.03.18.1.23l.6.45C.55,5.44,0,7.15,0,8.99c0,4.97,4.02,8.99,8.99,8.99,4.97,0,8.99-4.02,8.99-8.99C17.98,4.02,13.96,0,8.99,0Z'/></svg>") no-repeat center / contain;
+
+  }
