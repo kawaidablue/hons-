@@ -263,8 +263,28 @@ html.wf-active {
     font-size: 20px;
   }
 .header-wrap__nav__list__item a {
+  font-family: ;
     text-decoration: none;
     color:#000;
+      display: inline-block; /* これがないとリンク範囲が全幅になる */
+      position: relative; /* 相対位置指定 */
+      text-decoration: none; /* デフォルトのテキストの下線を消す */
+}
+.header-wrap__nav__list__item a::after {
+  background-color: #a4cced; /* 下線の色 */
+  bottom: -5px; /* 要素の下端からの距離 */
+  content: ""; /* 要素に内容を追加 */
+  height: 3px; /* 下線の高さ */
+  left: 0; /* 要素の左端からの離 */
+  position: absolute; /* 絶対位置指定 */
+  transform: scale(0, 1); /* 下線を横方向に0倍、縦方向に1倍に変形（非表示） */
+  transform-origin: left top; /* 変形の原点を左上に指定 */
+  transition: transform .3s; /* 変形をアニメーション化 */
+  width: 100%; /* 要素の幅 */
+}
+/* リンクにホバーした際の下線の表示 */
+.header-wrap__nav__list__item a:hover::after {
+  transform: scale(1, 1); /* 下線を横方向に1倍、縦方向に1倍に変形（表示） */
 }
 .header-wrap__nav__list__top {
     text-decoration: none;
